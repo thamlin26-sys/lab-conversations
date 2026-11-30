@@ -85,8 +85,6 @@ def get_messages(path, conversation_id):
 
 
 def search_messages(path, query):
-    if not query:
-        return []
     escaped = (
         query.replace("\\", "\\\\")
         .replace("%", "\\%")
@@ -97,15 +95,15 @@ def search_messages(path, query):
         rows = db.execute(
             """
             SELECT
-                messages.id,
-                messages.conversation_id,
-                messages.role,
-                messages.content,
-                conversations.title
-            FROM messages
-            JOIN conversations ON messages.conversation_id = conversations.id
-            WHERE messages.content LIKE ? ESCAPE '\\'
-            ORDER BY messages.id ASC
+                m.id,
+                m.conversation_id,
+                m.role,
+                m.content,
+                c.title
+            FROM messages AS m
+            JOIN conversations AS c ON m.conversation_id = c.id
+            WHERE m.content LIKE ? ESCAPE '\\'
+            ORDER BY m.id ASC
             """,
             (pattern,),
         ).fetchall()
