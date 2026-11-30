@@ -97,9 +97,9 @@ def search_messages(path, query):
             SELECT
                 m.id,
                 m.conversation_id,
+                c.title,
                 m.role,
-                m.content,
-                c.title
+                m.content
             FROM messages AS m
             JOIN conversations AS c ON m.conversation_id = c.id
             WHERE m.content LIKE ? ESCAPE '\\'
