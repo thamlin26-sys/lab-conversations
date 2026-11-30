@@ -95,15 +95,14 @@ def search_messages(path, query):
         rows = db.execute(
             """
             SELECT
-                m.id,
-                m.conversation_id,
-                c.title,
-                m.role,
-                m.content
-            FROM messages AS m
-            JOIN conversations AS c ON m.conversation_id = c.id
-            WHERE m.content LIKE ? ESCAPE '\\'
-            ORDER BY m.id ASC
+                messages.id,
+                conversations.title,
+                messages.role,
+                messages.content
+            FROM messages
+            JOIN conversations ON messages.conversation_id = conversations.id
+            WHERE messages.content LIKE ? ESCAPE '\\'
+            ORDER BY messages.id ASC
             """,
             (pattern,),
         ).fetchall()
